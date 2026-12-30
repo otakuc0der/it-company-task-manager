@@ -1,6 +1,8 @@
+from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.core.validators import FileExtensionValidator
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from task_manager.utils.files import generate_image_file_path
 from task_manager.utils.validators import validate_avatar_size
@@ -77,3 +79,57 @@ class Tag(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+
+class Task(models.Model):
+    class Priority(models.TextChoices):
+        CRITICAL = "C", _("Critical")
+        URGENT = "U", _("Urgent")
+        HIGH = "H", _("High")
+        MEDIUM = "M", _("Medium")
+        LOW = "L", _("Low")
+
+    class Status(models.TextChoices):
+        BACKLOG = "backlog", _("Backlog")
+        TODO = "todo", _("To Do")
+        IN_PROGRESS = "in_progress", _("In Progress")
+        DONE = "done", _("Done")
+
+    name = models.CharField(max_length=255)
+    description = models.TextField()
+    deadline = models.DateField()
+    is_completed = models.BooleanField(default=False)
+    priority = models.CharField(
+        max_length=1,
+        choices=Priority.choices,
+        default=Priority.LOW,
+    )
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.BACKLOG,
+    )
+    task_type = models.ForeignKey(
+        TaskType,
+        related_name="tasks",
+        on_delete=models.PROTECT,
+    )
+    assignees = models.ManyToManyField(
+        settings.AUTH_USER_MODEL,
+        blank=True,
+        related_name="tasks",
+    )
+    tags = models.ManyToManyField(
+        Tag,
+        blank=True,
+        related_name="tasks",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    is_archived = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["is_completed", "deadline", "pk"]
+
+    def __str__(self) -> str:
+        return f"{self.name} ({self.get_priority_display()})"
