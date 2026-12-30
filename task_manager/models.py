@@ -1,5 +1,9 @@
 from django.contrib.auth.models import AbstractUser
+from django.core.validators import FileExtensionValidator
 from django.db import models
+
+from task_manager.utils.files import generate_image_file_path
+from task_manager.utils.validators import validate_avatar_size
 
 
 class Position(models.Model):
@@ -13,6 +17,19 @@ class Position(models.Model):
         return self.name
 
 
+def worker_avatar_file_path(
+    instance: "Worker",
+    filename: str,
+) -> str:
+    worker_identifier = instance.get_full_name() or instance.username
+
+    return generate_image_file_path(
+        name=worker_identifier,
+        filename=filename,
+        uploads_dir="avatars",
+    )
+
+
 class Worker(AbstractUser):
     position = models.ForeignKey(
         Position,
@@ -20,6 +37,17 @@ class Worker(AbstractUser):
         related_name="workers",
         null=True,
         blank=True,
+    )
+    avatar = models.ImageField(
+        upload_to=worker_avatar_file_path,
+        max_length=255,
+        blank=True,
+        validators=[
+            FileExtensionValidator(
+                allowed_extensions=["jpg", "jpeg", "png", "gif"],
+            ),
+            validate_avatar_size,
+        ],
     )
 
     class Meta:
