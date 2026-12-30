@@ -1,0 +1,40 @@
+* text=auto eol=lf
+
+# Python
+*.py text eol=lf
+
+# Configuration
+.editorconfig text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.flake8 text eol=lf
+.python-version text eol=lf
+.env.example text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Frontend
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+
+# Documentation and data
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+
+# Translations
+*.po text eol=lf
+*.mo binary
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.svg text eol=lf
