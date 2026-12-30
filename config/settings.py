@@ -77,6 +77,8 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+AUTH_USER_MODEL = "task_manager.Worker"
+
 LANGUAGE_CODE = "en-us"
 
 TIME_ZONE = "UTC"
