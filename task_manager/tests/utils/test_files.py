@@ -1,4 +1,4 @@
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 from uuid import UUID
 
 from django.contrib.auth import get_user_model
@@ -13,7 +13,7 @@ from task_manager.utils.files import (
 
 class GenerateImageFilePathTest(SimpleTestCase):
     @patch("task_manager.utils.files.uuid.uuid4")
-    def test_generate_image_file_path(self, mock_uuid) -> None:
+    def test_generate_image_file_path(self, mock_uuid: MagicMock) -> None:
         """Test that the generated path contains a slug, UUID and extension."""
         mock_uuid.return_value = UUID("12345678-1234-4567-8123-123456789abc")
 

@@ -1,6 +1,8 @@
 from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db.models.deletion import ProtectedError
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 
 from task_manager.models import Position
 
@@ -87,4 +89,64 @@ class WorkerModelTest(TestCase):
         self.assertEqual(
             list(workers),
             ["kate", "alex", "adam", "john"],
+        )
+
+
+class WorkerAvatarValidationTest(SimpleTestCase):
+    def test_allowed_avatar_extensions_are_valid(self) -> None:
+        """Test that supported avatar extensions are accepted."""
+        for extension in ("jpg", "jpeg", "png", "gif"):
+            with self.subTest(extension=extension):
+                avatar = SimpleUploadedFile(
+                    name=f"avatar.{extension}",
+                    content=b"test",
+                )
+                worker = get_user_model()(avatar=avatar)
+
+                worker.clean_fields(exclude=["username", "password"])
+
+    def test_uppercase_avatar_extensions_are_valid(self) -> None:
+        """Test that uppercase avatar extensions are accepted."""
+        for extension in ("JPG", "JPEG", "PNG", "GIF"):
+            with self.subTest(extension=extension):
+                avatar = SimpleUploadedFile(
+                    name=f"avatar.{extension}",
+                    content=b"test",
+                )
+                worker = get_user_model()(avatar=avatar)
+
+                worker.clean_fields(exclude=["username", "password"])
+
+    def test_unsupported_avatar_extensions_are_invalid(self) -> None:
+        """Test that unsupported avatar extensions are rejected."""
+        for extension in ("pdf", "txt", "svg", "webp", "exe"):
+            with self.subTest(extension=extension):
+                avatar = SimpleUploadedFile(
+                    name=f"avatar.{extension}",
+                    content=b"test",
+                )
+                worker = get_user_model()(avatar=avatar)
+
+                with self.assertRaises(ValidationError) as context:
+                    worker.clean_fields(exclude=["username", "password"])
+
+                self.assertEqual(
+                    context.exception.error_dict["avatar"][0].code,
+                    "invalid_extension",
+                )
+
+    def test_avatar_without_extension_is_invalid(self) -> None:
+        """Test that an avatar without a file extension is rejected."""
+        avatar = SimpleUploadedFile(
+            name="avatar",
+            content=b"test",
+        )
+        worker = get_user_model()(avatar=avatar)
+
+        with self.assertRaises(ValidationError) as context:
+            worker.clean_fields(exclude=["username", "password"])
+
+        self.assertEqual(
+            context.exception.error_dict["avatar"][0].code,
+            "invalid_extension",
         )
