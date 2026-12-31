@@ -1,0 +1,19 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #f4f6f9;
+  font-size: 14px;
+}
+
+.nav-icon-btn {
+  color: #495057;
+  border: 0;
+  background: transparent;
+}
+
+.nav-icon-btn:hover {
+  color: #0d6efd;
+}

@@ -1,0 +1,70 @@
+.tag-cloud-card {
+  background: #fff;
+  border: 1px solid #d7dde3;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .08);
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 8px 13px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.tag-blue {
+  background: #cfe2ff;
+  color: #084298;
+}
+
+.tag-green {
+  background: #d1e7dd;
+  color: #0f5132;
+}
+
+.tag-purple {
+  background: #e0cffc;
+  color: #3d0a91;
+}
+
+.tag-orange {
+  background: #ffe5d0;
+  color: #984c0c;
+}
+
+.tag-cyan {
+  background: #cff4fc;
+  color: #055160;
+}
+
+.tag-red {
+  background: #f8d7da;
+  color: #842029;
+}
+
+.tag-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tag-card {
+  background: #fff;
+  border: 1px solid #d7dde3;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .08);
+}

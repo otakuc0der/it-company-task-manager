@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Dashboard" %}{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1>{% trans "Dashboard" %}</h1>
+      <p class="text-secondary mb-0">
+        {% trans "Overview of tasks, workers and project progress." %}
+      </p>
+    </div>
+
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="{% url 'task_manager:dashboard' %}">
+          {% trans "Home" %}
+        </a>
+      </li>
+      <li class="breadcrumb-item active" aria-current="page">
+        {% trans "Dashboard" %}
+      </li>
+    </ol>
+  </div>
+{% endblock %}

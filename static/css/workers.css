@@ -1,0 +1,918 @@
+.workers-page-header,
+.worker-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.workers-page-header h1,
+.worker-detail-header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.workers-page-header p,
+.worker-detail-header p {
+  color: #64748b;
+  margin: 6px 0 0;
+}
+
+.workers-card {
+  background: #fff;
+  border: 1px solid #d7dde3;
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, .08);
+  overflow: visible;
+}
+
+.workers-filter-panel {
+  margin: 22px 24px;
+  padding: 20px;
+  border: 1px solid #d7dde3;
+  border-radius: 16px;
+  background: #f8fafc;
+}
+
+.workers-filter-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.workers-filter-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.workers-filter-header p {
+  margin: 4px 0 0;
+  color: #64748b;
+}
+
+.workers-filter-panel .form-label {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.workers-filter-panel .form-control,
+.workers-filter-panel .form-select,
+.workers-filter-panel .input-group-text {
+  min-height: 46px;
+  border-radius: 12px;
+}
+
+.workers-filter-panel .input-group .form-control {
+  border-left: 0;
+}
+
+.workers-filter-panel .input-group-text {
+  background: #fff;
+  color: #64748b;
+}
+
+.workers-filter-btn {
+  min-height: 46px;
+  border-radius: 12px;
+}
+
+.workers-table-box {
+  margin: 0 24px 24px;
+  border: 1px solid #d7dde3;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.workers-table {
+  width: 100%;
+  margin: 0;
+  table-layout: fixed;
+}
+
+.workers-table thead th {
+  padding: 16px 12px;
+  background: #fff;
+  border-bottom: 1px solid #d7dde3;
+  font-size: 14px;
+  font-weight: 900;
+  color: #334155;
+}
+
+.workers-table tbody td {
+  padding: 18px 12px;
+  border-bottom: 1px solid #edf0f4;
+  vertical-align: middle;
+}
+
+.workers-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.workers-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.workers-table th:nth-child(1),
+.workers-table td:nth-child(1) {
+  width: 17%;
+}
+
+.workers-table th:nth-child(2),
+.workers-table td:nth-child(2) {
+  width: 14%;
+}
+
+.workers-table th:nth-child(3),
+.workers-table td:nth-child(3) {
+  width: 17%;
+}
+
+.workers-table th:nth-child(4),
+.workers-table td:nth-child(4),
+.workers-table th:nth-child(5),
+.workers-table td:nth-child(5),
+.workers-table th:nth-child(6),
+.workers-table td:nth-child(6) {
+  width: 9%;
+  text-align: center;
+}
+
+.workers-table th:nth-child(7),
+.workers-table td:nth-child(7),
+.workers-table th:nth-child(8),
+.workers-table td:nth-child(8) {
+  width: 10%;
+}
+
+.workers-table th:nth-child(9),
+.workers-table td:nth-child(9) {
+  width: 11%;
+}
+
+.worker-main-link {
+  width: 100%;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.worker-main-link:hover strong {
+  color: #0d6efd;
+}
+
+.worker-main-text {
+  min-width: 0;
+}
+
+.worker-main-link strong {
+  display: block;
+  max-width: 105px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.worker-main-link small {
+  display: block;
+  max-width: 105px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.worker-avatar,
+.worker-profile-avatar {
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #0d6efd;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.worker-avatar {
+  width: 42px;
+  height: 42px;
+  font-size: 14px;
+}
+
+.worker-avatar img,
+.worker-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.worker-position-pill,
+.worker-status-pill,
+.worker-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 900;
+}
+
+.worker-position-pill {
+  max-width: 125px;
+  padding: 7px 10px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 13px;
+  white-space: normal;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.worker-email {
+  display: inline-block;
+  max-width: 125px;
+  color: #475569;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.worker-count-pill {
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.worker-count-pill.blue {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.worker-count-pill.green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.worker-count-pill.orange {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.worker-status-pill {
+  padding: 7px 11px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.worker-status-pill.staff {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+
+.worker-status-pill.regular {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.worker-status-pill.active-account {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.worker-status-pill.inactive-account {
+  background: #fee2e2;
+  color: #b91c1c;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.worker-row-inactive {
+  opacity: .68;
+}
+
+.worker-row-inactive:hover {
+  opacity: 1;
+}
+
+.worker-restore-small-btn {
+  border-radius: 999px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.workers-empty {
+  padding: 46px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.workers-empty i {
+  font-size: 44px;
+  color: #94a3b8;
+}
+
+.workers-empty h3 {
+  margin: 12px 0 6px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.workers-empty p {
+  margin: 0;
+}
+
+.small-empty {
+  padding: 34px 20px;
+}
+
+.worker-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  text-decoration: none;
+  color: #64748b;
+  font-weight: 800;
+}
+
+.worker-back-link:hover {
+  color: #0d6efd;
+}
+
+.worker-detail-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 28px;
+}
+
+.worker-profile-card,
+.worker-info-card,
+.worker-tasks-card,
+.worker-stat-card {
+  background: #fff;
+  border: 1px solid #d7dde3;
+  border-radius: 20px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, .08);
+}
+
+.worker-profile-card {
+  padding: 30px 24px;
+  text-align: center;
+}
+
+.worker-profile-avatar {
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 20px;
+  font-size: 42px;
+  border: 5px solid #e9eef5;
+}
+
+.worker-profile-card h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.worker-profile-card p {
+  margin: 6px 0 16px;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.worker-profile-position {
+  display: inline-flex;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 900;
+}
+
+.worker-profile-position.muted {
+  background: #e5e7eb;
+  color: #64748b;
+}
+
+.worker-info-card {
+  margin-top: 22px;
+  padding: 24px;
+}
+
+.worker-info-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.worker-info-card h3 i {
+  color: #0d6efd;
+}
+
+.worker-info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.worker-info-row:last-child {
+  border-bottom: 0;
+}
+
+.worker-info-row span {
+  color: #64748b;
+  font-weight: 700;
+}
+
+.worker-info-row strong {
+  text-align: right;
+  font-weight: 900;
+}
+
+.worker-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.worker-stat-card {
+  padding: 22px;
+}
+
+.worker-stat-card i {
+  font-size: 32px;
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+.worker-stat-card strong {
+  display: block;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.worker-stat-card span {
+  display: block;
+  margin-top: 6px;
+  color: #64748b;
+  font-weight: 800;
+}
+
+.worker-stat-card.blue i {
+  color: #2563eb;
+}
+
+.worker-stat-card.green i {
+  color: #16a34a;
+}
+
+.worker-stat-card.orange i {
+  color: #ea580c;
+}
+
+.worker-tasks-card {
+  overflow: hidden;
+}
+
+.worker-tasks-header {
+  padding: 22px 24px;
+  border-bottom: 1px solid #edf0f4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.worker-tasks-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.worker-tasks-header p {
+  margin: 4px 0 0;
+  color: #64748b;
+}
+
+.worker-task-list {
+  padding: 20px 24px;
+}
+
+.worker-task-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px;
+  border: 1px solid #edf0f4;
+  border-radius: 14px;
+  text-decoration: none;
+  color: inherit;
+  margin-bottom: 12px;
+  transition: .15s ease;
+}
+
+.worker-task-item:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+  color: inherit;
+}
+
+.worker-task-item strong {
+  color: #0d6efd;
+  font-weight: 900;
+}
+
+.worker-task-item p {
+  margin: 4px 0 0;
+  color: #64748b;
+}
+
+.worker-task-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.worker-task-deadline {
+  color: #475569;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.account-deactivate-page {
+  min-height: calc(100vh - 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.account-deactivate-card {
+  width: 100%;
+  max-width: 620px;
+  background: #fff;
+  border: 1px solid #d7dde3;
+  border-radius: 26px;
+  padding: 42px;
+  text-align: center;
+  box-shadow: 0 22px 50px rgba(15, 23, 42, .12);
+}
+
+.account-deactivate-icon {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 22px;
+  border-radius: 22px;
+  background: #fee2e2;
+  color: #dc2626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+}
+
+.account-deactivate-card h1 {
+  margin: 0 0 12px;
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.account-deactivate-card > p {
+  color: #64748b;
+  margin: 0 auto 26px;
+  max-width: 480px;
+}
+
+.account-deactivate-warning {
+  display: grid;
+  gap: 12px;
+  margin: 26px 0;
+  text-align: left;
+}
+
+.account-deactivate-warning div {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.account-deactivate-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.account-deactivate-actions .btn {
+  min-width: 180px;
+  min-height: 54px;
+  border-radius: 14px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.worker-inactive-badge {
+  margin-top: 12px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.worker-restore-form {
+  margin-top: 18px;
+}
+
+.worker-restore-btn {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: #fff;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-shadow: 0 12px 26px rgba(34, 197, 94, .28);
+}
+
+.worker-restore-btn:hover {
+  transform: translateY(-2px);
+}
+
+body.theme-dark .workers-page-header p,
+body.theme-dark .worker-detail-header p {
+  color: #94a3b8;
+}
+
+body.theme-dark .workers-card,
+body.theme-dark .worker-profile-card,
+body.theme-dark .worker-info-card,
+body.theme-dark .worker-tasks-card,
+body.theme-dark .worker-stat-card,
+body.theme-dark .account-deactivate-card {
+  background: #212529;
+  border-color: #343a40;
+  color: #e9ecef;
+}
+
+body.theme-dark .workers-filter-panel {
+  background: #2b3035;
+  border-color: #343a40;
+}
+
+body.theme-dark .workers-filter-header,
+body.theme-dark .worker-info-row,
+body.theme-dark .worker-tasks-header {
+  border-color: #343a40;
+}
+
+body.theme-dark .workers-filter-header p,
+body.theme-dark .worker-main-link small,
+body.theme-dark .worker-email,
+body.theme-dark .workers-empty,
+body.theme-dark .worker-profile-card p,
+body.theme-dark .worker-info-row span,
+body.theme-dark .worker-stat-card span,
+body.theme-dark .worker-tasks-header p,
+body.theme-dark .worker-task-item p,
+body.theme-dark .worker-task-deadline,
+body.theme-dark .worker-detail-header p,
+body.theme-dark .account-deactivate-card > p {
+  color: #adb5bd;
+}
+
+body.theme-dark .workers-filter-panel .form-control,
+body.theme-dark .workers-filter-panel .form-select,
+body.theme-dark .workers-filter-panel .input-group-text {
+  background: #212529;
+  border-color: #495057;
+  color: #e9ecef;
+}
+
+body.theme-dark .workers-filter-panel .form-control::placeholder {
+  color: #6c757d;
+}
+
+body.theme-dark .workers-table-box {
+  border-color: #343a40;
+}
+
+body.theme-dark .workers-table {
+  --bs-table-bg: #212529;
+  --bs-table-color: #e9ecef;
+  --bs-table-border-color: #343a40;
+  color: #e9ecef;
+  background: #212529;
+}
+
+body.theme-dark .workers-table thead th {
+  background: #1b1f23;
+  color: #f8f9fa;
+  border-color: #343a40;
+}
+
+body.theme-dark .workers-table tbody tr {
+  background: #212529;
+}
+
+body.theme-dark .workers-table tbody td {
+  background: #212529;
+  color: #e9ecef;
+  border-color: #343a40;
+}
+
+body.theme-dark .workers-table tbody tr:hover td {
+  background: #253342;
+}
+
+body.theme-dark .worker-main-link {
+  color: #e9ecef;
+}
+
+body.theme-dark .worker-main-link:hover strong {
+  color: #8ec5ff;
+}
+
+body.theme-dark .workers-empty h3 {
+  color: #e9ecef;
+}
+
+body.theme-dark .worker-task-item {
+  background: #212529;
+  border-color: #343a40;
+}
+
+body.theme-dark .worker-task-item:hover {
+  background: #253342;
+  border-color: #495057;
+}
+
+body.theme-dark .worker-position-pill,
+body.theme-dark .worker-profile-position {
+  background: #1e3a5f;
+  color: #8ec5ff;
+}
+
+body.theme-dark .worker-status-pill.regular {
+  background: #343a40;
+  color: #e9ecef;
+}
+
+body.theme-dark .worker-status-pill.staff {
+  background: #3b2764;
+  color: #d8b4fe;
+}
+
+body.theme-dark .worker-status-pill.active-account {
+  background: #123524;
+  color: #63e6a0;
+}
+
+body.theme-dark .worker-status-pill.inactive-account,
+body.theme-dark .worker-inactive-badge {
+  background: #3b1f24;
+  color: #ff8fa3;
+}
+
+body.theme-dark .worker-count-pill.blue {
+  background: #1e3a5f;
+  color: #8ec5ff;
+}
+
+body.theme-dark .worker-count-pill.green {
+  background: #143f2a;
+  color: #86efac;
+}
+
+body.theme-dark .worker-count-pill.orange {
+  background: #4a2e14;
+  color: #fdba74;
+}
+
+body.theme-dark .worker-profile-position.muted {
+  background: #343a40;
+  color: #adb5bd;
+}
+
+body.theme-dark .worker-profile-avatar {
+  border-color: #343a40;
+}
+
+body.theme-dark .account-deactivate-warning div {
+  background: #3a2a18;
+  border-color: #7c4a03;
+  color: #fbbf24;
+}
+
+body.theme-dark .data-card-footer {
+  background: #212529;
+  border-color: #343a40;
+  color: #e9ecef;
+}
+
+body.theme-dark .data-card-results {
+  color: #adb5bd;
+}
+
+body.theme-dark .data-card-footer .page-link {
+  background: #212529;
+  border-color: #495057;
+  color: #e9ecef;
+}
+
+body.theme-dark .data-card-footer .page-link:hover {
+  background: #253342;
+  border-color: #6c757d;
+  color: #8ec5ff;
+}
+
+body.theme-dark .data-card-footer .page-item.active .page-link {
+  background: #0d6efd;
+  border-color: #0d6efd;
+  color: #fff;
+}
+
+body.theme-dark .data-card-footer .page-item.disabled .page-link {
+  background: #2b3035;
+  border-color: #343a40;
+  color: #6c757d;
+}
+
+@media (max-width: 1200px) {
+  .worker-detail-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  .workers-table-box {
+    overflow-x: auto;
+  }
+
+  .workers-table {
+    min-width: 980px;
+  }
+}
+
+@media (max-width: 768px) {
+  .workers-page-header,
+  .worker-detail-header,
+  .workers-filter-header,
+  .worker-tasks-header,
+  .worker-task-item,
+  .worker-task-meta,
+  .account-deactivate-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .worker-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .account-deactivate-card {
+    padding: 30px 22px;
+  }
+
+  .account-deactivate-actions .btn {
+    width: 100%;
+  }
+}

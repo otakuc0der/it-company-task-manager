@@ -1,0 +1,36 @@
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+}
+
+.app-main-wrapper {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-main {
+  padding: 24px;
+  flex-grow: 1;
+}
+
+.app-footer {
+  background: #fff;
+  border-top: 1px solid #dee2e6;
+  padding: 14px 24px;
+  color: #6c757d;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}

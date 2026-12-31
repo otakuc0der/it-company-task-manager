@@ -1,0 +1,49 @@
+body.theme-dark {
+  background: #2b2d34;
+  color: #e9ecef;
+}
+
+body.theme-dark .app-navbar,
+body.theme-dark .app-footer,
+body.theme-dark .card,
+body.theme-dark .kanban-card {
+  background: #212529;
+  color: #e9ecef;
+  border-color: #343a40;
+}
+
+body.theme-dark .app-main {
+  background: #2b2d34;
+}
+
+body.theme-dark .kanban-lane {
+  background: #2b3035;
+}
+
+body.theme-dark .text-secondary {
+  color: #adb5bd !important;
+}
+
+body.theme-dark .data-card,
+body.theme-dark .position-card,
+body.theme-dark .task-type-card,
+body.theme-dark .tag-cloud-card,
+body.theme-dark .tag-card {
+  background: #212529;
+  border-color: #343a40;
+}
+
+body.theme-dark .data-card-header,
+body.theme-dark .data-card-toolbar,
+body.theme-dark .data-card-footer,
+body.theme-dark .data-card-powered {
+  border-color: #343a40;
+}
+
+body.theme-dark .data-table tbody tr:nth-child(even) {
+  background: #2b3035;
+}
+
+body.theme-dark .data-table tbody tr:hover {
+  background: #343a40;
+}

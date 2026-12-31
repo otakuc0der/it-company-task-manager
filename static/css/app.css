@@ -1,0 +1,21 @@
+@import url("base.css");
+@import url("layout.css");
+@import url("sidebar.css");
+@import url("navbar.css");
+
+@import url("dashboard.css");
+@import url("kanban.css");
+@import url("tasks.css");
+@import url("tables.css");
+@import url("tags.css");
+@import url("task_types.css");
+@import url("workers.css");
+@import url("catalog.css");
+@import url("positions.css");
+
+@import url("auth.css");
+@import url("password.css");
+@import url("profile.css");
+@import url("errors.css");
+@import url("theme.css");
+@import url("responsive.css");
