@@ -1,0 +1,14 @@
+{% load i18n %}
+
+<footer class="app-footer">
+  <strong>
+    Copyright © {% now "Y" %}
+    <a href="{% url 'task_manager:dashboard' %}" class="text-decoration-none">
+      {% trans "Task Manager" %}
+    </a>
+  </strong>
+
+  <span class="float-end d-none d-sm-inline">
+    {% trans "Bootstrap admin layout" %}
+  </span>
+</footer>

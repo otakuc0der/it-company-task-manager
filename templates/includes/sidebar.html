@@ -1,0 +1,113 @@
+{% load i18n %}
+
+<aside class="app-sidebar" id="appSidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">
+      <i class="bi bi-kanban" aria-hidden="true"></i>
+    </div>
+
+    <span>{% trans "Task Manager" %}</span>
+
+    <button
+      class="sidebar-close-btn"
+      id="sidebarClose"
+      type="button"
+      aria-label="{% trans 'Close menu' %}"
+    >
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <nav class="sidebar-menu" aria-label="{% trans 'Main navigation' %}">
+    {% with current_page=request.resolver_match.url_name %}
+
+      {% url 'task_manager:dashboard' as dashboard_url %}
+      <a
+        {% if dashboard_url %}href="{{ dashboard_url }}"{% else %}aria-disabled="true"{% endif %}
+        class="sidebar-link {% if current_page == 'dashboard' %}active{% endif %}"
+      >
+        <i class="bi bi-speedometer2" aria-hidden="true"></i>
+        <span>{% trans "Dashboard" %}</span>
+      </a>
+
+      {% url 'task_manager:kanban' as kanban_url %}
+      <a
+        {% if kanban_url %}href="{{ kanban_url }}"{% else %}aria-disabled="true"{% endif %}
+        class="sidebar-link {% if current_page == 'kanban' %}active{% endif %}"
+      >
+        <i class="bi bi-kanban" aria-hidden="true"></i>
+        <span>{% trans "Kanban" %}</span>
+      </a>
+
+      {% url 'task_manager:task-list' as task_list_url %}
+      <a
+        {% if task_list_url %}href="{{ task_list_url }}"{% else %}aria-disabled="true"{% endif %}
+        class="sidebar-link {% if current_page == 'task-list' %}active{% endif %}"
+      >
+        <i class="bi bi-list-task" aria-hidden="true"></i>
+        <span>{% trans "Tasks" %}</span>
+      </a>
+
+      {% url 'task_manager:worker-list' as worker_list_url %}
+      <a
+        {% if worker_list_url %}href="{{ worker_list_url }}"{% else %}aria-disabled="true"{% endif %}
+        class="sidebar-link {% if current_page == 'worker-list' %}active{% endif %}"
+      >
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>{% trans "Workers" %}</span>
+      </a>
+
+      <div class="sidebar-title">{% trans "Management" %}</div>
+
+      {% if request.user.is_authenticated %}
+        {% url 'task_manager:profile' as profile_url %}
+        <a
+          {% if profile_url %}href="{{ profile_url }}"{% else %}aria-disabled="true"{% endif %}
+          class="sidebar-link {% if current_page == 'profile' %}active{% endif %}"
+        >
+          <i class="bi bi-person-circle" aria-hidden="true"></i>
+          <span>{% trans "Profile" %}</span>
+        </a>
+      {% endif %}
+
+      {% url 'task_manager:position-list' as position_list_url %}
+      <a
+        {% if position_list_url %}href="{{ position_list_url }}"{% else %}aria-disabled="true"{% endif %}
+        class="sidebar-link {% if current_page == 'position-list' %}active{% endif %}"
+      >
+        <i class="bi bi-briefcase" aria-hidden="true"></i>
+        <span>{% trans "Positions" %}</span>
+      </a>
+
+      {% url 'task_manager:task-type-list' as task_type_list_url %}
+      <a
+        {% if task_type_list_url %}href="{{ task_type_list_url }}"{% else %}aria-disabled="true"{% endif %}
+        class="sidebar-link {% if current_page == 'task-type-list' %}active{% endif %}"
+      >
+        <i class="bi bi-diagram-3" aria-hidden="true"></i>
+        <span>{% trans "Task Types" %}</span>
+      </a>
+
+      {% url 'task_manager:tag-list' as tag_list_url %}
+      <a
+        {% if tag_list_url %}href="{{ tag_list_url }}"{% else %}aria-disabled="true"{% endif %}
+        class="sidebar-link {% if current_page == 'tag-list' %}active{% endif %}"
+      >
+        <i class="bi bi-tag" aria-hidden="true"></i>
+        <span>{% trans "Tags" %}</span>
+      </a>
+
+      {% if request.user.is_superuser %}
+        <div class="sidebar-title">{% trans "Pages" %}</div>
+
+        <a href="{% url 'admin:index' %}" class="sidebar-link">
+          <i class="bi bi-gear" aria-hidden="true"></i>
+          <span>{% trans "Django Admin" %}</span>
+        </a>
+      {% endif %}
+
+    {% endwith %}
+  </nav>
+</aside>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
