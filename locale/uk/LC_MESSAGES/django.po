@@ -1,0 +1,152 @@
+# Ukrainian translations for IT Company Task Manager.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: IT Company Task Manager 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 04:25+0200\n"
+"PO-Revision-Date: 2026-12-31 04:25+0200\n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != "
+"11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
+"100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
+"(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+
+msgid "English"
+msgstr "Англійська"
+
+msgid "Ukrainian"
+msgstr "Українська"
+
+msgid "Additional information"
+msgstr "Додаткова інформація"
+
+msgid "Is admin"
+msgstr "Адміністратор"
+
+msgid "Content"
+msgstr "Вміст"
+
+msgid "Critical"
+msgstr "Критичний"
+
+msgid "Urgent"
+msgstr "Терміновий"
+
+msgid "High"
+msgstr "Високий"
+
+msgid "Medium"
+msgstr "Середній"
+
+msgid "Low"
+msgstr "Низький"
+
+msgid "Backlog"
+msgstr "Беклог"
+
+msgid "To Do"
+msgstr "Зробити"
+
+msgid "In Progress"
+msgstr "У процесі"
+
+msgid "Done"
+msgstr "Зроблено"
+
+msgid "The avatar file size must not exceed 5 MB."
+msgstr "Розмір файлу аватара не повинен перевищувати 5 МБ."
+
+msgid "Task Manager"
+msgstr "Менеджер завдань"
+
+msgid "Bootstrap admin layout"
+msgstr "Адміністративний інтерфейс на Bootstrap"
+
+msgid "Close notification"
+msgstr "Закрити сповіщення"
+
+msgid "Open menu"
+msgstr "Відкрити меню"
+
+msgid "Dashboard"
+msgstr "Панель керування"
+
+msgid "Kanban"
+msgstr "Канбан"
+
+msgid "Change theme"
+msgstr "Змінити тему"
+
+msgid "Light"
+msgstr "Світла"
+
+msgid "Dark"
+msgstr "Темна"
+
+msgid "Change language"
+msgstr "Змінити мову"
+
+msgid "User menu"
+msgstr "Меню користувача"
+
+msgid "Avatar"
+msgstr "Аватар"
+
+msgid "Guest"
+msgstr "Гість"
+
+msgid "Admin"
+msgstr "Адміністратор"
+
+msgid "Worker"
+msgstr "Працівник"
+
+msgid "Profile"
+msgstr "Профіль"
+
+msgid "Sign out"
+msgstr "Вийти"
+
+msgid "Login"
+msgstr "Вхід"
+
+msgid "Close menu"
+msgstr "Закрити меню"
+
+msgid "Main navigation"
+msgstr "Основна навігація"
+
+msgid "Tasks"
+msgstr "Завдання"
+
+msgid "Workers"
+msgstr "Працівники"
+
+msgid "Management"
+msgstr "Керування"
+
+msgid "Positions"
+msgstr "Посади"
+
+msgid "Task Types"
+msgstr "Типи завдань"
+
+msgid "Tags"
+msgstr "Теги"
+
+msgid "Pages"
+msgstr "Сторінки"
+
+msgid "Django Admin"
+msgstr "Адмінпанель Django"
+
+msgid "Overview of tasks, workers and project progress."
+msgstr "Огляд завдань, працівників і прогресу проєкту."
+
+msgid "Home"
+msgstr "Головна"

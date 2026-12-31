@@ -1,6 +1,7 @@
 {% load i18n %}
 {% get_current_language as LANGUAGE_CODE %}
 {% get_available_languages as LANGUAGES %}
+{% trans "Guest" as guest_label %}
 
 {% url 'task_manager:dashboard' as dashboard_url %}
 {% url 'task_manager:kanban' as kanban_url %}
@@ -138,7 +139,7 @@
           {% elif request.user.is_authenticated %}
             {{ request.user.username|first|upper }}
           {% else %}
-            G
+            {{ guest_label|first|upper }}
           {% endif %}
         </span>
 
@@ -146,7 +147,7 @@
           {% if request.user.is_authenticated %}
             @{{ request.user.username }}
           {% else %}
-            {% trans "Guest" %}
+            {{ guest_label }}
           {% endif %}
         </span>
       </button>
@@ -159,7 +160,7 @@
             {% elif request.user.is_authenticated %}
               {{ request.user.username|first|upper }}
             {% else %}
-              G
+              {{ guest_label|first|upper }}
             {% endif %}
           </div>
 
@@ -167,7 +168,7 @@
             {% if request.user.is_authenticated %}
               {{ request.user.get_full_name|default:request.user.username }}
             {% else %}
-              {% trans "Guest" %}
+              {{ guest_label }}
             {% endif %}
           </strong>
 
