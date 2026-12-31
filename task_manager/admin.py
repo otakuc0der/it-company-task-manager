@@ -1,8 +1,9 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
+from django.utils.text import Truncator
 from django.utils.translation import gettext_lazy as _
 
-from task_manager.models import Position, Tag, Task, TaskType, Worker
+from task_manager.models import Comment, Position, Tag, Task, TaskType, Worker
 
 
 @admin.register(Position)
@@ -118,3 +119,33 @@ class TaskAdmin(admin.ModelAdmin):
     )
     list_select_related = ("task_type",)
     list_per_page = 15
+
+
+@admin.register(Comment)
+class CommentAdmin(admin.ModelAdmin):
+    list_display = (
+        "task",
+        "user",
+        "short_content",
+        "created_at",
+        "updated_at",
+    )
+    list_filter = (
+        "created_at",
+        "updated_at",
+        "user",
+    )
+    search_fields = (
+        "content",
+        "task__name",
+        "user__username",
+        "user__first_name",
+        "user__last_name",
+    )
+    readonly_fields = ("created_at", "updated_at")
+    list_select_related = ("task", "user")
+    list_per_page = 15
+
+    @admin.display(description=_("Content"))
+    def short_content(self, obj: Comment) -> str:
+        return Truncator(obj.content).chars(80)
