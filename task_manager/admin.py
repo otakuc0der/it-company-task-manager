@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.utils.translation import gettext_lazy as _
 
-from task_manager.models import Position, Tag, TaskType, Worker
+from task_manager.models import Position, Tag, Task, TaskType, Worker
 
 
 @admin.register(Position)
@@ -80,3 +80,41 @@ class WorkerAdmin(UserAdmin):
     )
     def get_is_admin(self, obj: Worker) -> bool:
         return obj.is_superuser
+
+
+@admin.register(Task)
+class TaskAdmin(admin.ModelAdmin):
+    list_display = (
+        "name",
+        "deadline",
+        "priority",
+        "status",
+        "task_type",
+        "is_completed",
+        "is_archived",
+        "created_at",
+    )
+    list_filter = (
+        "status",
+        "priority",
+        "is_completed",
+        "is_archived",
+        "task_type",
+        "deadline",
+    )
+    search_fields = (
+        "name",
+        "description",
+        "task_type__name",
+        "assignees__username",
+    )
+    filter_horizontal = ("assignees", "tags")
+    readonly_fields = (
+        "status",
+        "is_completed",
+        "is_archived",
+        "created_at",
+        "updated_at",
+    )
+    list_select_related = ("task_type",)
+    list_per_page = 15
