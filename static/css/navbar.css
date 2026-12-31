@@ -1,0 +1,251 @@
+.app-navbar {
+  height: 60px;
+  background: #fff;
+  border-bottom: 1px solid #dee2e6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.top-link {
+  color: #495057;
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+}
+
+.top-link:hover {
+  color: #0d6efd;
+}
+
+.navbar-icon-btn {
+  color: #495057;
+}
+
+.navbar-icon-btn:hover {
+  color: #0d6efd;
+}
+
+.user-btn {
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #212529;
+}
+
+.user-btn:hover {
+  color: #0d6efd;
+}
+
+.user-btn-name {
+  font-weight: 500;
+}
+
+.nav-user-avatar,
+.user-menu-avatar {
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #cfe2ff;
+  color: #0d6efd;
+  font-weight: 700;
+}
+
+.nav-user-avatar {
+  width: 34px;
+  height: 34px;
+}
+
+.user-menu-avatar {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 12px;
+  background: rgba(255, 255, 255, .22);
+  color: #fff;
+  font-size: 32px;
+  border: 3px solid rgba(255, 255, 255, .35);
+}
+
+.nav-user-avatar img,
+.user-menu-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.user-menu-dropdown {
+  width: 260px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, .18);
+}
+
+.user-menu-header {
+  background: linear-gradient(135deg, #6f0dfd, #4f8cff);
+  color: #fff;
+  padding: 15px 0;
+  text-align: center;
+}
+
+.user-menu-header strong {
+  display: block;
+  font-size: 20px;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.user-menu-header span {
+  font-size: 14px;
+  opacity: .9;
+}
+
+.user-menu-dropdown .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 18px;
+  font-size: 15px;
+}
+
+.user-menu-dropdown .dropdown-item:hover {
+  background: #f1f5f9;
+}
+
+.user-menu-dropdown .dropdown-item.text-danger:hover {
+  background: #fff1f2;
+  color: #dc3545 !important;
+}
+
+.navbar-choice-menu {
+  min-width: 200px;
+  padding: 8px;
+  border-radius: 14px;
+}
+
+.navbar-choice-item {
+  min-height: 42px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 600;
+}
+
+.navbar-choice-check {
+  opacity: 0;
+  font-size: 17px;
+}
+
+.navbar-choice-item.active {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.navbar-choice-item.active .navbar-choice-check {
+  opacity: 1;
+}
+
+.navbar-choice-item.active:hover {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.navbar-choice-item:disabled {
+  opacity: 1;
+}
+
+/* DARK */
+
+body.theme-dark .app-navbar {
+  background: #212529;
+  border-bottom-color: #343a40;
+}
+
+body.theme-dark .top-link {
+  color: #cbd5e1;
+}
+
+body.theme-dark .top-link i {
+  color: #adb5bd;
+}
+
+body.theme-dark .top-link:hover,
+body.theme-dark .top-link:hover i {
+  color: #8ec5ff;
+}
+
+body.theme-dark .navbar-icon-btn {
+  color: #cbd5e1;
+}
+
+body.theme-dark .navbar-icon-btn:hover {
+  color: #8ec5ff;
+}
+
+body.theme-dark .user-btn {
+  color: #e9ecef;
+}
+
+body.theme-dark .user-btn:hover {
+  color: #8ec5ff;
+}
+
+body.theme-dark .user-btn::after {
+  color: #e9ecef;
+}
+
+body.theme-dark .nav-user-avatar {
+  background: #1e3a5f;
+  color: #8ec5ff;
+}
+
+body.theme-dark .dropdown-menu {
+  background: #212529;
+  border: 1px solid #343a40;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .35);
+}
+
+body.theme-dark .dropdown-item {
+  color: #e9ecef;
+}
+
+body.theme-dark .dropdown-item:hover {
+  background: #2b3035;
+  color: #8ec5ff;
+}
+
+body.theme-dark .navbar-choice-item.active {
+  background: #0d6efd;
+  color: #fff;
+}
+
+body.theme-dark .navbar-choice-item.active:hover {
+  background: #0d6efd;
+  color: #fff;
+}
+
+body.theme-dark .user-menu-dropdown .dropdown-item:hover {
+  background: #2b3035;
+}
+
+body.theme-dark .user-menu-dropdown .dropdown-item.text-danger {
+  color: #ff8fa3 !important;
+}
+
+body.theme-dark .user-menu-dropdown .dropdown-item.text-danger:hover {
+  background: #3b1f24;
+  color: #ffb3bd !important;
+}

@@ -1,0 +1,53 @@
+@media (max-width: 1400px) {
+  .app-main {
+    padding: 20px;
+  }
+
+  .kanban-board {
+    gap: 14px;
+  }
+
+  .kanban-lane {
+    padding: 12px;
+  }
+
+  .kanban-card {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .position-grid,
+  .task-type-grid,
+  .tag-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .kanban-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .app-sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    bottom: 0;
+    z-index: 1000;
+    transition: left .2s ease;
+  }
+
+  body.sidebar-open .app-sidebar {
+    left: 0;
+  }
+
+  .kanban-board,
+  .position-grid,
+  .task-type-grid,
+  .tag-grid {
+    grid-template-columns: 1fr;
+  }
+}
