@@ -239,3 +239,14 @@ body.theme-dark .logout-confirm-icon {
   background: #3b1f24;
   color: #ff8fa3;
 }
+
+body.theme-dark .logout-confirm-card .btn-outline-secondary {
+  color: #cbd5e1;
+  border-color: #64748b;
+}
+
+body.theme-dark .logout-confirm-card .btn-outline-secondary:hover {
+  background: #495057;
+  border-color: #6c757d;
+  color: #fff;
+}

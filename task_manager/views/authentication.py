@@ -1,7 +1,16 @@
+from typing import Any
+
+from django.conf import settings
+from django.contrib.auth import logout
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView
-from django.http import HttpResponse
+from django.http import HttpRequest, HttpResponse
+from django.shortcuts import redirect
+from django.urls import reverse
+from django.views.generic import TemplateView
 
 from task_manager.forms import WorkerAuthenticationForm
+from task_manager.utils.urls import get_safe_url
 
 
 class CustomLoginView(LoginView):
@@ -25,3 +34,28 @@ class CustomLoginView(LoginView):
                 widget.attrs["class"] += " is-invalid"
 
         return super().form_invalid(form)
+
+
+class LogoutConfirmView(LoginRequiredMixin, TemplateView):
+    template_name = "registration/logout_confirm.html"
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+
+        context["cancel_url"] = get_safe_url(
+            request=self.request,
+            param_name="next",
+            default_url=reverse("task_manager:dashboard"),
+        )
+
+        return context
+
+    def post(
+        self,
+        request: HttpRequest,
+        *args: Any,
+        **kwargs: Any,
+    ) -> HttpResponse:
+        logout(request)
+
+        return redirect(settings.LOGOUT_REDIRECT_URL)

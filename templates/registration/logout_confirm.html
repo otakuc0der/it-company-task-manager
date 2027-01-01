@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Sign out" %}{% endblock %}
+
+{% block content %}
+  <div class="logout-confirm-wrapper">
+    <div class="logout-confirm-card">
+      <div class="logout-confirm-icon">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+      </div>
+
+      <h1>{% trans "Are you sure you want to sign out?" %}</h1>
+
+      <p>
+        {% trans "You will be logged out of your account and redirected to the login page." %}
+      </p>
+
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <form method="post" action="{% url 'task_manager:logout' %}">
+          {% csrf_token %}
+
+          <button type="submit" class="btn btn-danger">
+            {% trans "Yes, sign out" %}
+          </button>
+        </form>
+
+        <a
+          href="{{ cancel_url }}"
+          class="btn btn-outline-secondary"
+        >
+          {% trans "No, go back" %}
+        </a>
+      </div>
+    </div>
+  </div>
+{% endblock %}
