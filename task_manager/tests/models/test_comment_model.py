@@ -13,6 +13,7 @@ class CommentModelTest(TestCase):
     def setUpTestData(cls) -> None:
         cls.worker = get_user_model().objects.create_user(
             username="john",
+            email="john@example.com",
         )
         cls.task_type = TaskType.objects.create(name="Feature")
 

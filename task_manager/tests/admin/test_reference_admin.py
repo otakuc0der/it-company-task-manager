@@ -14,6 +14,7 @@ class ReferenceAdminTest(TestCase):
         )
         cls.worker = get_user_model().objects.create_user(
             username="worker",
+            email="worker@example.com",
         )
 
         cls.position = Position.objects.create(

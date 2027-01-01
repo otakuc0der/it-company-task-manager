@@ -1,6 +1,7 @@
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.db import IntegrityError, transaction
 from django.db.models.deletion import ProtectedError
 from django.test import SimpleTestCase, TestCase
 
@@ -15,6 +16,7 @@ class WorkerModelTest(TestCase):
         )
         cls.worker = get_user_model().objects.create_user(
             username="john",
+            email="john@example.com",
             first_name="John",
             last_name="Smith",
             position=cls.position,
@@ -28,6 +30,7 @@ class WorkerModelTest(TestCase):
         """Test that a worker without a full name is represented by username."""
         worker = get_user_model().objects.create_user(
             username="kate",
+            email="kate@example.com",
         )
 
         self.assertEqual(str(worker), "kate")
@@ -36,6 +39,7 @@ class WorkerModelTest(TestCase):
         """Test that a worker can be created without a position."""
         worker = get_user_model().objects.create_user(
             username="kate",
+            email="kate@example.com",
         )
 
         worker.full_clean()
@@ -45,12 +49,14 @@ class WorkerModelTest(TestCase):
     def test_worker_avatar_is_optional(self) -> None:
         """Test that a worker can be created without an avatar."""
         self.worker.full_clean()
+
         self.assertFalse(self.worker.avatar)
 
     def test_position_workers_reverse_relationship(self) -> None:
         """Test that a position provides access to its assigned workers."""
         another_worker = get_user_model().objects.create_user(
             username="kate",
+            email="kate@example.com",
             position=self.position,
         )
 
@@ -70,16 +76,19 @@ class WorkerModelTest(TestCase):
         """Test that workers are ordered by last name, first name and username."""
         get_user_model().objects.create_user(
             username="kate",
+            email="kate@example.com",
             first_name="Kate",
             last_name="Brown",
         )
         get_user_model().objects.create_user(
             username="alex",
+            email="alex@example.com",
             first_name="Alex",
             last_name="Smith",
         )
         get_user_model().objects.create_user(
             username="adam",
+            email="adam@example.com",
             first_name="John",
             last_name="Smith",
         )
@@ -103,7 +112,7 @@ class WorkerAvatarValidationTest(SimpleTestCase):
                 )
                 worker = get_user_model()(avatar=avatar)
 
-                worker.clean_fields(exclude=["username", "password"])
+                worker.clean_fields(exclude=["username", "password", "email"])
 
     def test_uppercase_avatar_extensions_are_valid(self) -> None:
         """Test that uppercase avatar extensions are accepted."""
@@ -115,7 +124,7 @@ class WorkerAvatarValidationTest(SimpleTestCase):
                 )
                 worker = get_user_model()(avatar=avatar)
 
-                worker.clean_fields(exclude=["username", "password"])
+                worker.clean_fields(exclude=["username", "password", "email"])
 
     def test_unsupported_avatar_extensions_are_invalid(self) -> None:
         """Test that unsupported avatar extensions are rejected."""
@@ -128,7 +137,7 @@ class WorkerAvatarValidationTest(SimpleTestCase):
                 worker = get_user_model()(avatar=avatar)
 
                 with self.assertRaises(ValidationError) as context:
-                    worker.clean_fields(exclude=["username", "password"])
+                    worker.clean_fields(exclude=["username", "password", "email"])
 
                 self.assertEqual(
                     context.exception.error_dict["avatar"][0].code,
@@ -144,9 +153,94 @@ class WorkerAvatarValidationTest(SimpleTestCase):
         worker = get_user_model()(avatar=avatar)
 
         with self.assertRaises(ValidationError) as context:
-            worker.clean_fields(exclude=["username", "password"])
+            worker.clean_fields(exclude=["username", "password", "email"])
 
         self.assertEqual(
             context.exception.error_dict["avatar"][0].code,
             "invalid_extension",
+        )
+
+
+class WorkerEmailConstraintTests(TestCase):
+    @classmethod
+    def setUpTestData(cls) -> None:
+        cls.worker = get_user_model().objects.create_user(
+            username="first_worker",
+            email="worker@example.com",
+        )
+
+    def test_duplicate_email_is_not_allowed(self) -> None:
+        """Test that workers cannot have identical email addresses."""
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                get_user_model().objects.create_user(
+                    username="second_worker",
+                    email="worker@example.com",
+                )
+
+    def test_email_uniqueness_is_case_insensitive(self) -> None:
+        """Test that email uniqueness is case-insensitive."""
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                get_user_model().objects.create_user(
+                    username="second_worker",
+                    email="WORKER@example.com",
+                )
+
+    def test_different_emails_are_allowed(self) -> None:
+        """Test that workers can have different email addresses."""
+        worker = get_user_model().objects.create_user(
+            username="second_worker",
+            email="another@example.com",
+        )
+
+        self.assertEqual(worker.email, "another@example.com")
+        self.assertEqual(get_user_model().objects.count(), 2)
+
+    def test_empty_email_is_not_allowed(self) -> None:
+        """Test that the database rejects an empty email address."""
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                get_user_model().objects.create_user(
+                    username="second_worker",
+                    email="",
+                )
+
+    def test_whitespace_email_is_not_allowed(self) -> None:
+        """Test that the database rejects a whitespace-only email address."""
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                get_user_model().objects.create_user(
+                    username="second_worker",
+                    email="   ",
+                )
+
+    def test_email_is_required_during_model_validation(self) -> None:
+        """Test that model validation requires an email address."""
+        worker = get_user_model()(
+            username="second_worker",
+            email="",
+        )
+
+        with self.assertRaises(ValidationError) as context:
+            worker.clean_fields(exclude=["password"])
+
+        self.assertEqual(
+            context.exception.error_dict["email"][0].code,
+            "blank",
+        )
+
+    def test_invalid_email_format_is_rejected(self) -> None:
+        """Test that model validation rejects an invalid email format."""
+        worker = get_user_model()(
+            username="second_worker",
+            email="invalid-email",
+        )
+
+        with self.assertRaises(ValidationError) as context:
+            worker.clean_fields(exclude=["password"])
+
+        self.assertEqual(
+            context.exception.error_dict["email"][0].code,
+            "invalid",
         )

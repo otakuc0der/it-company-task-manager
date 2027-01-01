@@ -18,6 +18,7 @@ class CommentAdminTest(TestCase):
         )
         cls.worker = get_user_model().objects.create_user(
             username="developer",
+            email="developer@example.com",
             first_name="John",
             last_name="Smith",
         )
