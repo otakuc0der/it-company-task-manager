@@ -2,6 +2,7 @@ from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.core.validators import FileExtensionValidator
 from django.db import models
+from django.db.models.functions import Lower
 from django.utils.translation import gettext_lazy as _
 
 from task_manager.utils.files import generate_image_file_path
@@ -33,6 +34,9 @@ def worker_avatar_file_path(
 
 
 class Worker(AbstractUser):
+    email = models.EmailField(
+        verbose_name=_("Email address"),
+    )
     position = models.ForeignKey(
         Position,
         on_delete=models.PROTECT,
@@ -54,6 +58,16 @@ class Worker(AbstractUser):
 
     class Meta:
         ordering = ["last_name", "first_name", "username"]
+        constraints = [
+            models.UniqueConstraint(
+                Lower("email"),
+                name="unique_worker_email_ci",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(email__regex=r"\S"),
+                name="worker_email_not_blank",
+            ),
+        ]
 
     def __str__(self) -> str:
         full_name = self.get_full_name()

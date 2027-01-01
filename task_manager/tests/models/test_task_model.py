@@ -15,9 +15,11 @@ class TaskModelTest(TestCase):
 
         cls.worker_1 = get_user_model().objects.create_user(
             username="john",
+            email="john@example.com",
         )
         cls.worker_2 = get_user_model().objects.create_user(
             username="kate",
+            email="kate@example.com",
         )
 
         cls.tag_1 = Tag.objects.create(name="Python")

@@ -3,9 +3,12 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
+from task_manager.views import CustomLoginView
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("i18n/", include("django.conf.urls.i18n")),
+    path("accounts/login/", CustomLoginView.as_view(), name="login"),
     path("", include("task_manager.urls", namespace="task_manager")),
 ]
 

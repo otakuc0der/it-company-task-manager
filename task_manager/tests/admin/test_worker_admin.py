@@ -19,6 +19,7 @@ class WorkerAdminTest(TestCase):
         )
         cls.worker = get_user_model().objects.create_user(
             username="john",
+            email="john@example.com",
             first_name="John",
             last_name="Smith",
             position=cls.position,
@@ -96,6 +97,8 @@ class WorkerAdminTest(TestCase):
             with self.subTest(field=field):
                 self.assertIn(field, form.fields)
 
+        self.assertTrue(form.fields["email"].required)
+
     def test_worker_change_form_contains_additional_fields(self) -> None:
         """Test that the worker editing form contains position and avatar fields."""
         response = self.client.get(self.change_url)
@@ -129,6 +132,7 @@ class WorkerAdminTest(TestCase):
         for index in range(15):
             get_user_model().objects.create_user(
                 username=f"worker_{index}",
+                email=f"worker_{index}@example.com",
             )
 
         response = self.client.get(self.list_url)
