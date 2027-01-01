@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: IT Company Task Manager 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 04:25+0200\n"
-"PO-Revision-Date: 2026-12-31 04:25+0200\n"
+"POT-Creation-Date: 2027-01-01 23:18+0200\n"
+"PO-Revision-Date: 2027-01-01 23:18+0200\n"
 "Language-Team: Ukrainian\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
@@ -30,6 +30,39 @@ msgstr "Адміністратор"
 
 msgid "Content"
 msgstr "Вміст"
+
+msgid "Remember me"
+msgstr "Запам’ятати мене"
+
+msgid "Enter username"
+msgstr "Введіть ім’я користувача"
+
+msgid "Enter password"
+msgstr "Введіть пароль"
+
+msgid "Select a position"
+msgstr "Виберіть посаду"
+
+msgid "Enter email"
+msgstr "Введіть електронну адресу"
+
+msgid "Enter first name"
+msgstr "Введіть ім’я"
+
+msgid "Enter last name"
+msgstr "Введіть прізвище"
+
+msgid "Create password"
+msgstr "Створіть пароль"
+
+msgid "Repeat password"
+msgstr "Повторіть пароль"
+
+msgid "A user with this email already exists."
+msgstr "Користувач із такою електронною адресою вже існує."
+
+msgid "Email address"
+msgstr "Електронна адреса"
 
 msgid "Critical"
 msgstr "Критичний"
@@ -61,14 +94,17 @@ msgstr "Зроблено"
 msgid "The avatar file size must not exceed 5 MB."
 msgstr "Розмір файлу аватара не повинен перевищувати 5 МБ."
 
-msgid "Task Manager"
-msgstr "Менеджер завдань"
+msgid "Your account has been created successfully. Please sign in."
+msgstr "Ваш обліковий запис успішно створено. Будь ласка, увійдіть у систему."
 
 msgid "Bootstrap admin layout"
 msgstr "Адміністративний інтерфейс на Bootstrap"
 
 msgid "Close notification"
 msgstr "Закрити сповіщення"
+
+msgid "Guest"
+msgstr "Гість"
 
 msgid "Open menu"
 msgstr "Відкрити меню"
@@ -96,9 +132,6 @@ msgstr "Меню користувача"
 
 msgid "Avatar"
 msgstr "Аватар"
-
-msgid "Guest"
-msgstr "Гість"
 
 msgid "Admin"
 msgstr "Адміністратор"
@@ -145,8 +178,79 @@ msgstr "Сторінки"
 msgid "Django Admin"
 msgstr "Адмінпанель Django"
 
+msgid "Sign in to continue working with your tasks."
+msgstr "Увійдіть, щоб продовжити роботу із завданнями."
+
+msgid "Username"
+msgstr "Ім’я користувача"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Show password"
+msgstr "Показати пароль"
+
+msgid "Hide password"
+msgstr "Приховати пароль"
+
+msgid "Forgot password?"
+msgstr "Забули пароль?"
+
+msgid "Sign In"
+msgstr "Увійти"
+
+msgid "No account?"
+msgstr "Немає облікового запису?"
+
+msgid "Create one"
+msgstr "Зареєструватися"
+
+msgid "Are you sure you want to sign out?"
+msgstr "Ви впевнені, що хочете вийти?"
+
+msgid ""
+"You will be logged out of your account and redirected to the login page."
+msgstr ""
+"Ви вийдете зі свого облікового запису й перейдете на сторінку входу."
+
+msgid "Yes, sign out"
+msgstr "Так, вийти"
+
+msgid "No, go back"
+msgstr "Ні, повернутися"
+
 msgid "Overview of tasks, workers and project progress."
 msgstr "Огляд завдань, працівників і прогресу проєкту."
 
 msgid "Home"
 msgstr "Головна"
+
+msgid "Register"
+msgstr "Реєстрація"
+
+msgid "Create your account to start managing tasks."
+msgstr "Створіть обліковий запис, щоб почати керувати завданнями."
+
+msgid "Email"
+msgstr "Електронна пошта"
+
+msgid "First name"
+msgstr "Ім’я"
+
+msgid "Last name"
+msgstr "Прізвище"
+
+msgid "Position"
+msgstr "Посада"
+
+msgid "Password confirmation"
+msgstr "Підтвердження пароля"
+
+msgid "Create Account"
+msgstr "Створити обліковий запис"
+
+msgid "Already have an account?"
+msgstr "Уже маєте обліковий запис?"
+
+msgid "Sign in"
+msgstr "Увійти"
